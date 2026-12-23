@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Кепки Ожет: шапки оптом</title>
+<meta name="claude:search" content="Интернет-магазин вязаных шапок, капоров и косынок оптом. Покупатель крутит 3D-капор, выбирает цвета, собирает корзину, считает прибыль с перепродажи и отправляет заказ в WhatsApp или Telegram. Розовый фон, бордовые кнопки, фото товара.">
+<meta name="description" content="Вязаные капоры, кепки и косынки оптом с отправкой по всему Кыргызстану. Цены в сомах, заказ в WhatsApp и Telegram за минуту.">
+<meta name="theme-color" content="#d9b3a7">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Вязаные шапки оптом по всему Кыргызстану">
+<meta property="og:description" content="Капоры, кепки и косынки от 1800 ₸. Соберите заказ на сайте и отправьте в WhatsApp.">
+<meta property="og:image" content="https://5ekastanx.github.io/kepki-ozhet/img/kapor-rubchik.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23d9b3a7'/%3E%3Cpath d='M6 20a10 11 0 0 1 20 0z' fill='%235c1222'/%3E%3Cpath d='M4 20h17q6 1 8 5-12-3-25-1z' fill='%2335101a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="#top">Кепки Ожет</a>
+  <nav aria-label="Разделы"><a href="#catalog">Каталог</a><a href="#profit">Прибыль</a><a href="#order">Как заказать</a></nav>
+  <button class="cartbtn" data-open-cart>Корзина <b data-count>0</b></button>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="htext">
+    <h1>Вязаные шапки оптом по всему Кыргызстану</h1>
+    <p>Капоры, кепки и косынки для магазинов, бутиков и продаж в Instagram. Соберите заказ на сайте и отправьте его нам в WhatsApp или Telegram.</p>
+    <div class="row"><a class="btn" href="#catalog">Выбрать шапки</a><a class="btn line" data-wa="Здравствуйте! Хочу заказать шапки оптом." href="#">Написать в WhatsApp</a></div>
+  </div>
+  <div class="stage">
+    <div class="view"><canvas id="cap" role="img" aria-label="Объёмная модель капора, вращайте пальцем или мышкой"></canvas><img id="poster" src="img/cap-poster.webp" alt="" fetchpriority="high"></div>
+    <div class="stagebar">
+      <div><strong id="capname">Капор с козырьком, рубчик</strong><span id="capcolor"></span></div>
+      <div class="sw" id="capsw" role="group" aria-label="Цвет капора"></div>
+      <div class="row"><button class="btn" id="capadd">В корзину</button><button class="btn line" id="caphood" aria-pressed="false">Рассмотреть кепку</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="banners" aria-label="Главные модели сезона">
+  <div class="track" id="track" tabindex="0"></div>
+  <div class="row mid"><button class="round" id="prev" aria-label="Предыдущий баннер">←</button><button class="round" id="next" aria-label="Следующий баннер">→</button></div>
+</section>
+
+<section class="band" id="catalog">
+  <h2>Каталог</h2>
+  <p class="lead">Цены оптовые, за одну штуку. Сомы посчитаны по курсу Нацбанка от <span>23.12.2026</span>, точную сумму подтвердим в переписке.</p>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="band profit" id="profit">
+  <div>
+    <h2>Посчитайте, сколько заработаете</h2>
+    <p>Выберите модель, партию и свою наценку. Расчёт без учёта доставки и ваших расходов.</p>
+    <label for="pm">Модель</label><select id="pm"></select>
+    <label for="pq">Партия: <output id="pqo"></output></label><input id="pq" type="range" min="5" max="200" step="5" value="30">
+    <label for="pk">Наценка: <output id="pko"></output></label><input id="pk" type="range" min="10" max="200" step="5" value="50">
+  </div>
+  <div class="result" aria-live="polite">
+    <span>Прибыль с партии</span><strong id="pr"></strong>
+    <div class="bar"><i id="pb1"></i><i id="pb2"></i></div>
+    <dl><div><dt>Закупка</dt><dd id="pbuy"></dd></div><div><dt>Продажа</dt><dd id="psell"></dd></div><div><dt>Цена за штуку</dt><dd id="pone"></dd></div></dl>
+    <a class="btn" id="pwa" href="#">Заказать эту партию</a>
+  </div>
+</section>
+
+<section class="band" id="order">
+  <h2>Как заказать</h2>
+  <ol class="steps">
+    <li><strong>Соберите корзину</strong>Выберите цвета по одному или возьмите весь ряд одной кнопкой.</li>
+    <li><strong>Отправьте заказ</strong>Сайт сам напишет сообщение с моделями, цветами и суммой.</li>
+    <li><strong>Получите посылку</strong>Подтвердим наличие, оплату и доставку в ваш город или село.</li>
+  </ol>
+  <div class="faq">
+    <details><summary>Куда вы доставляете?</summary><p>По всему Кыргызстану: в Бишкек, Ош и все семь областей. Стоимость и срок зависят от адреса, назовём их при подтверждении заказа.</p></details>
+    <details><summary>Почему цена указана и в тенге?</summary><p>Оптовые цены на товар установлены в тенге. Сумма в сомах рассчитана по курсу и может немного измениться.</p></details>
+    <details><summary>Что такое ряд?</summary><p>По одной штуке каждого цвета модели. Так удобно собрать витрину и понять, какой цвет покупают лучше.</p></details>
+    <details><summary>Можно увидеть товар ближе?</summary><p>Да. Напишите нам, и мы отправим дополнительные фото или видео нужной модели.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <h2>Напишите нам, поможем собрать первую партию</h2>
+  <div class="row"><a class="btn cream" data-wa="Здравствуйте! Помогите собрать партию шапок." href="#">WhatsApp</a><a class="btn cream" data-tg="Здравствуйте! Помогите собрать партию шапок." href="#">Telegram</a><a class="btn cline" data-ig href="#">Instagram</a></div>
+  <p><span data-phone></span><br>Производство товара: Китай</p>
+</footer>
+
+<div class="dock" id="dock" hidden><button class="btn" data-open-cart><span>Корзина, <b data-count>0</b> шт.</span><span data-total></span></button></div>
+<div class="toast" id="toast" role="status"></div>
+
+<dialog id="cart" aria-labelledby="ct">
+  <div class="dhead"><h2 id="ct">Ваш заказ</h2><button class="round" data-close aria-label="Закрыть">×</button></div>
+  <div id="lines"></div>
+  <form id="of">
+    <label for="on">Имя</label><input id="on" autocomplete="name" placeholder="Как к вам обращаться">
+    <label for="oc">Город или область</label><select id="oc"></select>
+    <label for="ow">Комментарий</label><input id="ow" placeholder="Например, село или желаемая дата">
+    <p class="sum"><span>Итого</span><strong data-total></strong></p>
+    <a class="btn" id="sendwa" href="#">Отправить в WhatsApp</a>
+    <a class="btn line" id="sendtg" href="#">Отправить в Telegram</a>
+    <button class="link" type="button" id="copy">Скопировать текст заказа</button>
+    <small>Если Telegram откроется с пустым сообщением, скопируйте текст заказа и вставьте его в чат.</small>
+  </form>
+</dialog>
+<dialog id="photo"><button class="round" data-close aria-label="Закрыть">×</button><img id="pimg" alt=""></dialog>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script src="scene.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" async onload="start3d()" onerror="no3d()"></script>
+</body>
+</html>
